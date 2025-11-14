@@ -16,6 +16,7 @@ $tutores = $stmt->fetchAll();
       <th>Nome</th>
       <th>Telefone</th>
       <th>Email</th>
+      <th>Endereco</th>
       <th>Ações</th>
     </tr>
   </thead>
@@ -26,6 +27,7 @@ $tutores = $stmt->fetchAll();
       <td><?= $t['nome'] ?></td>
       <td><?= $t['telefone'] ?></td>
       <td><?= $t['email'] ?></td>
+      <td><?= $t['endereco'] ?></td>
       <td>
         <a href="editar.php?id=<?= $t['id'] ?>" class="btn btn-warning">Editar</a>
         <a href="excluir.php?id=<?= $t['id'] ?>" class="btn btn-danger" onclick="return confirm('Deseja excluir este tutor?')">Excluir</a>
