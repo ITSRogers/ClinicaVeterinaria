@@ -1,3 +1,12 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$pagina_atual = basename($_SERVER['PHP_SELF']);
+$pagina_publica = in_array($pagina_atual, ['login.php', 'register.php']);
+?>
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -127,18 +136,23 @@
 </style>
 </head>
 <body>
+<?php if (!$pagina_publica && isset($_SESSION['usuario_id'])): ?>
 <div class="navbar">
     <div class="brand">Clínica Veterinária</div>
     <div class="links">
-        <a href="/tutores/index.php">Tutores</a>
-        <a href="/pets/index.php">Pets</a>
-        <a href="/atendimentos/index.php">Atendimentos</a>
-        <a href="/consultas/index.php">Consultas</a>
+        <a href="/Tutores/index.php">Tutores</a>
+        <a href="/Pets/index.php">Pets</a>
+        <a href="/Atendimentos/index.php">Atendimentos</a>
+        <a href="/Consultas/index.php">Consultas</a>
+        <a href="/auth/logout.php">Sair</a>
     </div>
 </div>
+<?php endif; ?>
+
 <?php if (isset($_GET['msg'])): ?>
   <div class="mensagem-flutuante <?= ($_GET['tipo'] ?? '') === 'erro' ? 'mensagem-erro' : '' ?>">
     <?= htmlspecialchars($_GET['msg']) ?>
   </div>
 <?php endif; ?>
+
 <div class="container">

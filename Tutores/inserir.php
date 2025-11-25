@@ -1,4 +1,5 @@
 <?php
+require("../auth/protecao.php");
 require("../conexao.php");
 try {
     $stmt = $pdo->prepare("INSERT INTO tutores (nome, telefone, email, endereco) VALUES (?, ?, ?, ?)");

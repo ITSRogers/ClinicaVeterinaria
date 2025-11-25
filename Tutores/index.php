@@ -1,4 +1,5 @@
 <?php
+require("../auth/protecao.php");
 require("../conexao.php");
 require("../cabecalho.php");
 
